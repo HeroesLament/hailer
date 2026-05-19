@@ -15,6 +15,7 @@ defmodule HailerNet.Application do
   def start(_type, _args) do
     children = [
       HailerNet.RNS,
+      HailerNet.DestinationStorePersistence,
       HailerNet.LXMF,
       HailerNet.Inbox
     ]
