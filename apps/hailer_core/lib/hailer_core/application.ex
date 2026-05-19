@@ -7,6 +7,7 @@ defmodule HailerCore.Application do
   """
 
   use Application
+  require Logger
 
   @impl true
   def start(_type, _args) do
@@ -15,6 +16,30 @@ defmodule HailerCore.Application do
     ]
 
     opts = [strategy: :one_for_one, name: HailerCore.Supervisor]
-    Supervisor.start_link(children, opts)
+
+    case Supervisor.start_link(children, opts) do
+      {:ok, sup_pid} ->
+        migrate!()
+        {:ok, sup_pid}
+
+      other ->
+        other
+    end
+  end
+
+  # Auto-migrate on boot. Idempotent — Ecto.Migrator skips
+  # already-applied migrations. This lets multiple hailer instances
+  # spin up against fresh data dirs without manual `mix ecto.migrate`.
+  defp migrate! do
+    migrations_path = Application.app_dir(:hailer_core, "priv/repo/migrations")
+
+    case Ecto.Migrator.run(Hailer.Repo, migrations_path, :up, all: true) do
+      [] ->
+        :ok
+
+      applied ->
+        Logger.info("Hailer.Repo: applied #{length(applied)} migration(s)")
+        :ok
+    end
   end
 end

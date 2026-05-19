@@ -28,9 +28,10 @@ data/
 .idea/
 
 # Local instance data dirs (created via HAILER_DATA_DIR env var)
-/hailer-a/
-/hailer-b/
 
 # Generic per-instance data
 /data/
 /data2/
+
+# Multi-instance data directories (hailer-a, hailer-b, hailer-c, ...)
+/hailer-*/
