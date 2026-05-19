@@ -1,0 +1,36 @@
+_build/
+cover/
+deps/
+doc/
+.fetch
+erl_crash.dump
+*.ez
+*.beam
+/config/*.secret.exs
+.elixir_ls/
+.lexical/
+
+# SQLite databases
+*.db
+*.db-shm
+*.db-wal
+
+# Local data
+data/
+*.dets
+
+# Editor cruft
+.DS_Store
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Local instance data dirs (created via HAILER_DATA_DIR env var)
+/hailer-a/
+/hailer-b/
+
+# Generic per-instance data
+/data/
+/data2/
